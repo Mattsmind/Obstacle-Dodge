@@ -2,8 +2,15 @@ using UnityEngine;
 
 public class ObjectHit : MonoBehaviour
 {
-    void OnCollisionEnter(Collision collision)
+    private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("YOU RAN INTO SOMETHING!!!");
+        if (collision.gameObject.tag == "Player") 
+        {
+            GetComponent<MeshRenderer>().material.color = Color.paleGoldenRod;
+
+            gameObject.tag = "Hit";
+        }
+        
+
     }
 }
